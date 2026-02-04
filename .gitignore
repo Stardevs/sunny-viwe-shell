@@ -1,0 +1,19 @@
+# Nix
+result
+result-*
+.direnv/
+
+# Claude Code
+.npm-global/
+node_modules/
+
+# Secrets (never commit actual secrets)
+secrets/*.age
+!secrets/secrets.nix
+
+# Editor
+*.swp
+*.swo
+*~
+.idea/
+.vscode/

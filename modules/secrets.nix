@@ -1,5 +1,5 @@
 # Agenix secrets management
-{ config, pkgs, lib, ... }:
+{ pkgs, lib, ... }:
 let
   wireguardSecretPath = ../secrets/wireguard-private.age;
   wireguardSecretExists = builtins.pathExists wireguardSecretPath;

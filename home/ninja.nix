@@ -1,5 +1,5 @@
 # Full Home Manager configuration (desktop VMs)
-{ config, pkgs, ... }:
+{ pkgs, ... }:
 {
   imports = [
     ./shell.nix

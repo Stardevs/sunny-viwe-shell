@@ -1,6 +1,5 @@
 # Shell configuration (bash, starship, fzf, zoxide, etc.)
-{ config, pkgs, ... }:
-{
+_: {
   programs = {
     bash = {
       enable = true;

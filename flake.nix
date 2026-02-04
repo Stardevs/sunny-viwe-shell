@@ -22,10 +22,22 @@
     };
   };
 
-  outputs = { self, nixpkgs, nixpkgs-stable, home-manager, plasma-manager, agenix }@inputs:
+  outputs =
+    {
+      nixpkgs,
+      nixpkgs-stable,
+      home-manager,
+      plasma-manager,
+      agenix,
+      ...
+    }@inputs:
     let
       # Helper function to create NixOS system configurations
-      mkSystem = { hostname, system ? "x86_64-linux" }:
+      mkSystem =
+        {
+          hostname,
+          system ? "x86_64-linux",
+        }:
         let
           pkgs-stable = import nixpkgs-stable {
             inherit system;
@@ -59,10 +71,15 @@
         };
 
       # Systems to support for dev shells
-      systems = [ "x86_64-linux" "aarch64-linux" "x86_64-darwin" "aarch64-darwin" ];
+      systems = [
+        "x86_64-linux"
+        "aarch64-linux"
+        "x86_64-darwin"
+        "aarch64-darwin"
+      ];
 
       # Generate outputs for each system
-      forAllSystems = f: nixpkgs.lib.genAttrs systems (system: f system);
+      forAllSystems = nixpkgs.lib.genAttrs systems;
 
     in
     {
@@ -71,11 +88,15 @@
         vm-server = mkSystem { hostname = "vm-server"; };
         vm-desktop = mkSystem { hostname = "vm-desktop"; };
         vm-cloud = mkSystem { hostname = "vm-cloud"; };
-        vm-apple = mkSystem { hostname = "vm-apple"; system = "aarch64-linux"; };
+        vm-apple = mkSystem {
+          hostname = "vm-apple";
+          system = "aarch64-linux";
+        };
       };
 
       # Development shells
-      devShells = forAllSystems (system:
+      devShells = forAllSystems (
+        system:
         let
           pkgs = import nixpkgs {
             inherit system;
@@ -175,17 +196,19 @@
           default = pkgs.mkShell {
             buildInputs = nixTools ++ [ pkgs.nodejs_22 ];
 
-            shellHook = claudeCodeHook + mkBanner "sunny-viwe-shell" ''
-              echo "  Nix:     $(nix --version | awk '{print $3}')"
-              echo "  Node.js: $(node --version)"
-              echo "  Claude:  $(claude --version 2>/dev/null || echo 'installing...')"
-              echo ""
-              echo "  Available tools:"
-              echo "  - nil, nixfmt, statix, deadnix (Nix dev)"
-              echo "  - nvd, nom (Nix helpers)"
-              echo "  - agenix (secrets management)"
-              echo "  - claude (AI coding assistant)"
-            '';
+            shellHook =
+              claudeCodeHook
+              + mkBanner "sunny-viwe-shell" ''
+                echo "  Nix:     $(nix --version | awk '{print $3}')"
+                echo "  Node.js: $(node --version)"
+                echo "  Claude:  $(claude --version 2>/dev/null || echo 'installing...')"
+                echo ""
+                echo "  Available tools:"
+                echo "  - nil, nixfmt, statix, deadnix (Nix dev)"
+                echo "  - nvd, nom (Nix helpers)"
+                echo "  - agenix (secrets management)"
+                echo "  - claude (AI coding assistant)"
+              '';
           };
 
           # Claude-focused shell
@@ -198,12 +221,14 @@
               gh
             ];
 
-            shellHook = claudeCodeHook + mkBanner "Claude Code Environment" ''
-              echo "  Node.js: $(node --version)"
-              echo "  Claude:  $(claude --version 2>/dev/null || echo 'installing...')"
-              echo ""
-              echo "  Ready for AI-assisted development"
-            '';
+            shellHook =
+              claudeCodeHook
+              + mkBanner "Claude Code Environment" ''
+                echo "  Node.js: $(node --version)"
+                echo "  Claude:  $(claude --version 2>/dev/null || echo 'installing...')"
+                echo ""
+                echo "  Ready for AI-assisted development"
+              '';
           };
 
           # Node.js development shell
@@ -282,7 +307,8 @@
 
           # Full development shell: everything
           full = pkgs.mkShell {
-            buildInputs = nixTools
+            buildInputs =
+              nixTools
               ++ nodejsPackages
               ++ pythonPackages
               ++ goPackages
@@ -290,23 +316,25 @@
               ++ terraformPackages
               ++ luaPackages;
 
-            shellHook = claudeCodeHook + mkBanner "Full Development Environment" ''
-              echo "  Languages:"
-              echo "  - Node.js:    $(node --version)"
-              echo "  - Python:     $(python --version)"
-              echo "  - Go:         $(go version | awk '{print $3}')"
-              echo "  - Rust:       $(rustc --version | awk '{print $2}')"
-              echo "  - Lua:        $(lua -v | awk '{print $1, $2}')"
-              echo ""
-              echo "  Infrastructure:"
-              echo "  - Terraform:  $(terraform version | head -n1 | awk '{print $2}')"
-              echo "  - Nix:        $(nix --version | awk '{print $3}')"
-              echo ""
-              echo "  AI Assistance:"
-              echo "  - Claude:     $(claude --version 2>/dev/null || echo 'installing...')"
-              echo ""
-              echo "  All language tools and LSPs available"
-            '';
+            shellHook =
+              claudeCodeHook
+              + mkBanner "Full Development Environment" ''
+                echo "  Languages:"
+                echo "  - Node.js:    $(node --version)"
+                echo "  - Python:     $(python --version)"
+                echo "  - Go:         $(go version | awk '{print $3}')"
+                echo "  - Rust:       $(rustc --version | awk '{print $2}')"
+                echo "  - Lua:        $(lua -v | awk '{print $1, $2}')"
+                echo ""
+                echo "  Infrastructure:"
+                echo "  - Terraform:  $(terraform version | head -n1 | awk '{print $2}')"
+                echo "  - Nix:        $(nix --version | awk '{print $3}')"
+                echo ""
+                echo "  AI Assistance:"
+                echo "  - Claude:     $(claude --version 2>/dev/null || echo 'installing...')"
+                echo ""
+                echo "  All language tools and LSPs available"
+              '';
           };
         }
       );

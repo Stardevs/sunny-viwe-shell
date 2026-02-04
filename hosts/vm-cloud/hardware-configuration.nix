@@ -1,6 +1,6 @@
 # Hardware configuration for vm-cloud (AWS/GCP/Azure)
 # Replace with output of nixos-generate-config on the actual cloud instance
-{ config, lib, pkgs, modulesPath, ... }:
+{ lib, modulesPath, ... }:
 
 {
   imports = [

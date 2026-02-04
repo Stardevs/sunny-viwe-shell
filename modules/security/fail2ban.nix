@@ -1,6 +1,5 @@
 # Fail2ban brute-force protection
-{ config, pkgs, lib, ... }:
-{
+_: {
   services.fail2ban = {
     enable = true;
     maxretry = 5;

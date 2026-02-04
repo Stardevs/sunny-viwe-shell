@@ -1,5 +1,5 @@
 # System-level editor installations
-{ config, pkgs, lib, ... }:
+{ pkgs, ... }:
 {
   environment.systemPackages = with pkgs; [
     neovim

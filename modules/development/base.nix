@@ -1,5 +1,5 @@
 # Development essentials: git, search tools, shell utilities
-{ config, pkgs, lib, ... }:
+{ pkgs, ... }:
 {
   environment.systemPackages = with pkgs; [
     # Version control

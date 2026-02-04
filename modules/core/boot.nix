@@ -1,8 +1,7 @@
 # Boot configuration
 # Configures systemd-boot with EFI support and VM-friendly kernel parameters
 
-{ config, pkgs, lib, ... }:
-{
+_: {
   boot.loader = {
     systemd-boot.enable = true;
     efi.canTouchEfiVariables = true;

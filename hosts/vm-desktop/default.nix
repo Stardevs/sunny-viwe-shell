@@ -1,5 +1,5 @@
 # vm-desktop: KVM/QEMU virtual machine with KDE Plasma desktop
-{ config, pkgs, pkgs-stable, inputs, ... }:
+{ ... }:
 
 {
   imports = [

@@ -1,6 +1,6 @@
 # Container runtimes: Docker and Podman
 # Enables Docker with auto-pruning and Podman with DNS support
-{ config, pkgs, lib, ... }:
+{ pkgs, ... }:
 {
   virtualisation = {
     docker = {

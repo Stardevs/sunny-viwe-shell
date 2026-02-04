@@ -1,6 +1,6 @@
 # Hardware configuration for vm-apple (Apple Virtualization.framework)
 # Replace with output of nixos-generate-config on the actual Apple VM
-{ config, lib, pkgs, modulesPath, ... }:
+{ lib, ... }:
 
 {
   boot = {
@@ -21,7 +21,10 @@
   fileSystems."/boot" = {
     device = "/dev/disk/by-label/boot";
     fsType = "vfat";
-    options = [ "fmask=0077" "dmask=0077" ];
+    options = [
+      "fmask=0077"
+      "dmask=0077"
+    ];
   };
 
   swapDevices = [

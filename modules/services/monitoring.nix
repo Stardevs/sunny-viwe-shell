@@ -1,5 +1,5 @@
 # System monitoring tools and services
-{ config, pkgs, lib, ... }:
+{ pkgs, ... }:
 {
   environment.systemPackages = with pkgs; [
     htop

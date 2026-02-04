@@ -1,5 +1,5 @@
 # Programming language runtimes
-{ config, pkgs, lib, ... }:
+{ pkgs, ... }:
 {
   environment.systemPackages = with pkgs; [
     # Python

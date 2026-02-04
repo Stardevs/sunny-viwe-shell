@@ -1,5 +1,5 @@
 # vm-server: Headless KVM/QEMU virtual machine
-{ config, pkgs, pkgs-stable, inputs, ... }:
+{ ... }:
 
 {
   imports = [

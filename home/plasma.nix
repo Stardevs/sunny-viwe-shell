@@ -1,6 +1,5 @@
 # KDE Plasma configuration via plasma-manager
-{ config, pkgs, ... }:
-{
+_: {
   programs.plasma = {
     enable = true;
     overrideConfig = false;

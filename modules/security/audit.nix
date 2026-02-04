@@ -1,6 +1,5 @@
 # Linux audit framework
-{ config, pkgs, lib, ... }:
-{
+_: {
   security.auditd.enable = true;
   security.audit = {
     enable = true;

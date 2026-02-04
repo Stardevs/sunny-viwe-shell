@@ -1,7 +1,7 @@
 # DNS lookup and analysis tools
 # Purpose: DNS diagnostics and troubleshooting
 # Includes: dig, doggo, drill, dnstracer, whois
-{ config, pkgs, lib, ... }:
+{ pkgs, ... }:
 {
   environment.systemPackages = with pkgs; [
     dig

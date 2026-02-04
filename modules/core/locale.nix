@@ -1,8 +1,7 @@
 # Locale and timezone configuration
 # Sets en_GB as default locale, US formats, and America/Los_Angeles timezone
 
-{ config, pkgs, lib, ... }:
-{
+_: {
   time.timeZone = "America/Los_Angeles";
 
   i18n = {

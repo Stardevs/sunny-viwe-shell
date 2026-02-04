@@ -1,7 +1,6 @@
 # QEMU/KVM guest configuration
 # Enables QEMU guest agent, SPICE, and VirtIO drivers for optimal VM performance
-{ config, pkgs, lib, ... }:
-{
+_: {
   services.qemuGuest.enable = true;
   services.spice-vdagentd.enable = true;
 

@@ -1,6 +1,6 @@
 # Cloud-init for cloud VM provisioning (AWS, GCP, Azure)
 # Enables automatic VM configuration from cloud metadata services
-{ config, pkgs, lib, ... }:
+{ pkgs, ... }:
 {
   services.cloud-init = {
     enable = true;

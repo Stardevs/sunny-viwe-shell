@@ -1,5 +1,5 @@
 # Hardened SSH server and client configuration
-{ config, pkgs, lib, ... }:
+{ pkgs, ... }:
 {
   services.openssh = {
     enable = true;

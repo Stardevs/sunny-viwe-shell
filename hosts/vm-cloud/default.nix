@@ -1,5 +1,5 @@
 # vm-cloud: Cloud virtual machine (AWS/GCP/Azure)
-{ config, lib, pkgs, pkgs-stable, inputs, ... }:
+{ lib, ... }:
 
 {
   imports = [

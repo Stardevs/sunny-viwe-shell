@@ -1,18 +1,23 @@
 # Core Nix configuration
 # Enables flakes, optimizes store, configures substituters and garbage collection
 
-{ config, pkgs, lib, ... }:
-{
+_: {
   nixpkgs.config.allowUnfree = true;
   nix = {
     settings = {
-      experimental-features = [ "nix-command" "flakes" ];
+      experimental-features = [
+        "nix-command"
+        "flakes"
+      ];
       auto-optimise-store = true;
       max-jobs = "auto";
       cores = 0;
       http-connections = 50;
       max-substitution-jobs = 16;
-      trusted-users = [ "root" "ninja" ];
+      trusted-users = [
+        "root"
+        "ninja"
+      ];
       substituters = [
         "https://cache.nixos.org"
         "https://nix-community.cachix.org"

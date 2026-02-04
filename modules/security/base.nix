@@ -1,6 +1,5 @@
 # Security baseline: sudo, polkit, firewall, kernel hardening
-{ config, pkgs, lib, ... }:
-{
+_: {
   security = {
     sudo = {
       enable = true;

@@ -1,5 +1,5 @@
 # Font packages for desktop environments
-{ config, pkgs, lib, ... }:
+{ pkgs, ... }:
 {
   fonts.packages = with pkgs; [
     noto-fonts

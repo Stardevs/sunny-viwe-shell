@@ -1,8 +1,7 @@
 # Base networking: systemd-networkd + resolved
 # Purpose: Headless VM networking (no NetworkManager)
 # Features: DHCP, DNSSEC, timesyncd
-{ config, pkgs, lib, ... }:
-{
+_: {
   networking.useNetworkd = true;
 
   systemd.network = {

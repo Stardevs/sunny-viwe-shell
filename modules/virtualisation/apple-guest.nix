@@ -1,7 +1,6 @@
 # Apple Virtualization.framework guest configuration (aarch64-linux)
 # Enables Rosetta 2 translation and VirtioFS for Apple Silicon Macs
-{ config, pkgs, lib, ... }:
-{
+_: {
   # Rosetta 2 translation layer for running x86_64 binaries
   # Requires macOS host with Rosetta enabled
   boot.binfmt.registrations.rosetta = {

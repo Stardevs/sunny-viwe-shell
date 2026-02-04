@@ -1,5 +1,5 @@
 # KDE Plasma 6 desktop environment with SDDM
-{ config, pkgs, lib, ... }:
+{ pkgs, lib, ... }:
 {
   services = {
     xserver = {

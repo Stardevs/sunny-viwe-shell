@@ -1,5 +1,5 @@
 # Minimal Home Manager configuration (headless VMs)
-{ config, pkgs, ... }:
+{ pkgs, ... }:
 {
   imports = [
     ./shell.nix

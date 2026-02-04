@@ -1,5 +1,5 @@
 # vm-apple: Apple Virtualization.framework VM (aarch64-linux)
-{ config, pkgs, pkgs-stable, inputs, ... }:
+{ ... }:
 
 {
   imports = [

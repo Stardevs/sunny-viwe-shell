@@ -1,7 +1,7 @@
 # WireGuard VPN tools and firewall rules
 # Purpose: VPN connectivity and configuration
 # Features: wireguard-tools, firewall rules for UDP 51820
-{ config, pkgs, lib, ... }:
+{ pkgs, ... }:
 {
   environment.systemPackages = with pkgs; [
     wireguard-tools

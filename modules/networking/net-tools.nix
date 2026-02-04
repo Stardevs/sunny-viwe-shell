@@ -1,7 +1,7 @@
 # Network scanning, monitoring, and diagnostic tools
 # Purpose: Network performance analysis and troubleshooting
 # Includes: nmap, tcpdump, mtr, iftop, nethogs, bandwhich
-{ config, pkgs, lib, ... }:
+{ pkgs, ... }:
 {
   environment.systemPackages = with pkgs; [
     nmap

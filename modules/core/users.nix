@@ -1,8 +1,7 @@
 # User configuration
 # Defines the ninja user with wheel group access and passwordless sudo for nixos-rebuild
 
-{ config, pkgs, lib, ... }:
-{
+_: {
   users.users.ninja = {
     isNormalUser = true;
     description = "ninja";
